@@ -23,13 +23,13 @@
 3. The user can build a plate and see if it has all food groups.
 4. The AI gives correct, safe answers to real questions.
 5. The user can ask the AI for healthy snack ideas to bring from home.
+6. The user can swap a food for a balanced alternative the AI suggests.
 
 ## Maybe later (not yet)
 - The user can log what they ate today and get a simple balance check.
 - The user can list foods they are allergic to so the AI avoids them.
 - The user can see a reminder to check diet changes with a doctor.
 - The user can plan a week of lunches with the AI.
-- The user can swap an unhealthy food for a healthier choice the AI suggests.
 - The user can track how many glasses of water they drink.
 - The user can report AI food advice that seems wrong.
 

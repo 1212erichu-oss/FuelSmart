@@ -41,6 +41,10 @@ function showSnackAnswer(answer) {
   $('#snack-answer').innerHTML = `${cards ? `<div class="snack-results">${cards}</div>` : '<p class="error">The AI did not return snack ideas. Please try again.</p>'}<p class="note">${escapeHtml(answer.note || 'Choose foods that work for you. Ask a trusted adult about allergies or health concerns.')}</p>`;
 }
 
+function showSwapAnswer(answer) {
+  $('#swap-answer').innerHTML = `<div class="swap-result"><span class="swap-label-result">Try this instead</span><h3>${escapeHtml(answer.swap || 'A balanced alternative')}</h3><p><strong>Why it may help:</strong> ${escapeHtml(answer.why || 'It can add balance to your meal.')}</p><p><strong>Simple tip:</strong> ${escapeHtml(answer.try || 'Choose the option that works for you.')}</p></div><p class="note">${escapeHtml(answer.note || 'The original food can still fit sometimes. Ask a trusted adult about allergies or health concerns.')}</p>`;
+}
+
 $('#check-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const button = $('#check-button');
@@ -73,6 +77,23 @@ $('#snack-form').addEventListener('submit', async (event) => {
     }
     showSnackAnswer(answer);
   } catch (error) { $('#snack-answer').innerHTML = `<p class="error">${escapeHtml(error.message || 'Please try again.')}</p>`; }
+  finally { button.disabled = false; }
+});
+
+$('#swap-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = $('#swap-button');
+  $('#swap-answer').innerHTML = '<div class="thinking">Thinking…</div>';
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/swaps', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ food: $('#swap-food').value, available: $('#swap-available').value, preferences: $('#swap-preferences').value }) });
+    const answer = await response.json();
+    if (!response.ok) {
+      const failure = answer.error || {};
+      throw new Error(failure.message || 'Try again.');
+    }
+    showSwapAnswer(answer);
+  } catch (error) { $('#swap-answer').innerHTML = `<p class="error">${escapeHtml(error.message || 'Please try again.')}</p>`; }
   finally { button.disabled = false; }
 });
 

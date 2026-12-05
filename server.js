@@ -1,7 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { askOpenAI, askSnackIdeas } = require('./ai-client');
+const { askOpenAI, askSnackIdeas, askFoodSwap } = require('./ai-client');
 
 const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, 'public');
@@ -51,6 +51,23 @@ const server = http.createServer((request, response) => {
       } catch (error) {
         console.error('Snack request fix:', error.fix || 'Check the server logs.');
         sendJson(response, 502, { error: { message: error.message || 'I could not make snack ideas right now.', fix: error.fix || 'Check the server logs.' } });
+      }
+    });
+    return;
+  }
+  if (request.method === 'POST' && request.url === '/api/swaps') {
+    let body = '';
+    request.on('data', (chunk) => { body += chunk; if (body.length > 10000) request.destroy(); });
+    request.on('end', async () => {
+      try {
+        const input = JSON.parse(body);
+        const food = String(input.food || '').trim().slice(0, 120);
+        if (!food) return sendJson(response, 400, { error: { message: 'Tell me which food you want to swap.', fix: 'Enter one food in the swap form.' } });
+        const answer = await askFoodSwap({ food, available: String(input.available || '').trim().slice(0, 300), preferences: String(input.preferences || '').trim().slice(0, 300) });
+        sendJson(response, 200, answer);
+      } catch (error) {
+        console.error('Swap request fix:', error.fix || 'Check the server logs.');
+        sendJson(response, 502, { error: { message: error.message || 'I could not suggest a swap right now.', fix: error.fix || 'Check the server logs.' } });
       }
     });
     return;

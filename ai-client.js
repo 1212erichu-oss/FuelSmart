@@ -24,6 +24,12 @@ function snackMessagesFor(input) {
   return [{ role: 'system', content: system }, { role: 'user', content: user }];
 }
 
+function swapMessagesFor(input) {
+  const system = `${brief}\n\nSafety rules for this app:\n- Be truthful and do not invent nutrition or medical facts.\n- Do not shame foods or people, and do not label one food as universally bad.\n- Do not give eating-disorder, starvation, fasting, diet-pill, or extreme weight-loss advice.\n- Do not diagnose anyone or make allergy decisions.\n- Focus on a realistic balanced alternative that can help provide energy for school.\n- If allergies, medical conditions, or serious food worries come up, recommend a parent, doctor, or school nurse.\n- Return only valid JSON with keys: swap (short food name), why (short explanation), try (short practical tip), note (short string).`;
+  const user = `Food the user wants to swap: ${input.food}\nOther foods available: ${input.available || 'not given'}\nPreferences: ${input.preferences || 'none given'}\n\nSuggest one realistic alternative that may add balance or help provide energy. Use the available foods when possible. Be respectful: the original food can still fit sometimes, and do not promise weight loss. If the user mentions an allergy or medical need, recommend asking a trusted adult or healthcare professional instead of deciding what is safe.`;
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
+}
+
 async function sendToOpenAI(key, messages) {
   const response = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
@@ -59,4 +65,8 @@ async function askSnackIdeas(input) {
   return complete(snackMessagesFor(input));
 }
 
-module.exports = { askOpenAI, askSnackIdeas };
+async function askFoodSwap(input) {
+  return complete(swapMessagesFor(input));
+}
+
+module.exports = { askOpenAI, askSnackIdeas, askFoodSwap };
