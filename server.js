@@ -1,7 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { askOpenAI } = require('./ai-client');
+const { askOpenAI, askSnackIdeas } = require('./ai-client');
 
 const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, 'public');
@@ -36,6 +36,21 @@ const server = http.createServer((request, response) => {
       } catch (error) {
         console.error('Request fix:', error.fix || 'Check the server logs.');
         sendJson(response, 502, { error: { message: error.message || 'I could not answer right now.', fix: error.fix || 'Check the server logs.' } });
+      }
+    });
+    return;
+  }
+  if (request.method === 'POST' && request.url === '/api/snacks') {
+    let body = '';
+    request.on('data', (chunk) => { body += chunk; if (body.length > 10000) request.destroy(); });
+    request.on('end', async () => {
+      try {
+        const input = JSON.parse(body);
+        const ideas = await askSnackIdeas({ available: String(input.available || '').trim().slice(0, 300), preferences: String(input.preferences || '').trim().slice(0, 300) });
+        sendJson(response, 200, ideas);
+      } catch (error) {
+        console.error('Snack request fix:', error.fix || 'Check the server logs.');
+        sendJson(response, 502, { error: { message: error.message || 'I could not make snack ideas right now.', fix: error.fix || 'Check the server logs.' } });
       }
     });
     return;

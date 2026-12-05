@@ -18,6 +18,12 @@ function messagesFor(input) {
   return [{ role: 'system', content: system }, { role: 'user', content: user }];
 }
 
+function snackMessagesFor(input) {
+  const system = `${brief}\n\nSafety rules for this app:\n- Be truthful and do not invent nutrition or medical facts.\n- Do not give eating-disorder, starvation, fasting, diet-pill, or extreme weight-loss advice.\n- Do not diagnose anyone.\n- Focus on balanced, age-appropriate snack ideas that can be packed from home.\n- If allergies, medical conditions, or serious food worries come up, recommend a parent, doctor, or school nurse.\n- Return only valid JSON with keys: snacks (array of objects with name, why, and pack), note (short string).`;
+  const user = `Foods already available at home: ${input.available || 'not given'}\nPreferences: ${input.preferences || 'none given'}\n\nGive 4 simple snack ideas that can be brought from home. Use available foods when possible, keep the ideas affordable and easy to pack, explain briefly why each can provide energy, and do not promise weight loss. If allergies or medical needs are mentioned, do not make a medical judgment; suggest asking a trusted adult or healthcare professional.`;
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
+}
+
 async function sendToOpenAI(key, messages) {
   const response = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
@@ -29,13 +35,13 @@ async function sendToOpenAI(key, messages) {
   return { response, data };
 }
 
-async function askOpenAI(input) {
+async function complete(messages) {
   let key = await getKey();
-  let result = await sendToOpenAI(key, messagesFor(input));
+  let result = await sendToOpenAI(key, messages);
   if (result.response.status === 401) {
     invalidateKey();
     key = await getKey();
-    result = await sendToOpenAI(key, messagesFor(input));
+    result = await sendToOpenAI(key, messages);
   }
   if (!result.response.ok) {
     throw requestError(result.data.error?.message || 'The AI could not answer right now.', result.data.error?.fix || 'Check the internet connection or MindDo key service.');
@@ -45,4 +51,12 @@ async function askOpenAI(input) {
   try { return JSON.parse(content); } catch { throw requestError('The AI returned an unreadable answer.', 'Check the OpenAI response format.'); }
 }
 
-module.exports = { askOpenAI };
+async function askOpenAI(input) {
+  return complete(messagesFor(input));
+}
+
+async function askSnackIdeas(input) {
+  return complete(snackMessagesFor(input));
+}
+
+module.exports = { askOpenAI, askSnackIdeas };

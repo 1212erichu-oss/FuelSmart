@@ -35,6 +35,12 @@ function showAnswer(answer) {
   $('#answer').innerHTML = `<div class="pick"><span>Balanced pick</span><strong>${pick}</strong></div><table><thead><tr><th>Food</th><th>Why it helps</th></tr></thead><tbody>${chart}</tbody></table>${reasons ? `<ul class="reasons">${reasons}</ul>` : ''}<p class="note">${escapeHtml(answer.note || 'Choose what feels right for you. You do not need to skip meals.')}</p>`;
 }
 
+function showSnackAnswer(answer) {
+  const snacks = Array.isArray(answer.snacks) ? answer.snacks : [];
+  const cards = snacks.map((snack) => `<article class="snack-idea"><h3>${escapeHtml(snack.name || 'Snack idea')}</h3><p><strong>Why it helps:</strong> ${escapeHtml(snack.why || 'It can be part of a balanced snack.')}</p><p><strong>How to pack it:</strong> ${escapeHtml(snack.pack || 'Pack it in a clean container.')}</p></article>`).join('');
+  $('#snack-answer').innerHTML = `${cards ? `<div class="snack-results">${cards}</div>` : '<p class="error">The AI did not return snack ideas. Please try again.</p>'}<p class="note">${escapeHtml(answer.note || 'Choose foods that work for you. Ask a trusted adult about allergies or health concerns.')}</p>`;
+}
+
 $('#check-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const button = $('#check-button');
@@ -50,6 +56,23 @@ $('#check-form').addEventListener('submit', async (event) => {
     }
     showAnswer(answer);
   } catch (error) { $('#answer').innerHTML = `<p class="error">${escapeHtml(error.message || 'Please try again.')}</p>`; }
+  finally { button.disabled = false; }
+});
+
+$('#snack-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = $('#snack-button');
+  $('#snack-answer').innerHTML = '<div class="thinking">Thinking…</div>';
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/snacks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ available: $('#snack-available').value, preferences: $('#snack-preferences').value }) });
+    const answer = await response.json();
+    if (!response.ok) {
+      const failure = answer.error || {};
+      throw new Error(failure.message || 'Try again.');
+    }
+    showSnackAnswer(answer);
+  } catch (error) { $('#snack-answer').innerHTML = `<p class="error">${escapeHtml(error.message || 'Please try again.')}</p>`; }
   finally { button.disabled = false; }
 });
 

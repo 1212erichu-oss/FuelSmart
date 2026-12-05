@@ -23,6 +23,17 @@
       </form>
       <div id="answer" class="answer"><p class="muted">Your short AI meal chart will appear here.</p></div>
     </section>
+    <section class="card snack-card">
+      <div class="section-heading"><span class="step">04</span><div><h2>Get snack ideas from home</h2><p>Tell the AI what you have, and it will suggest simple snacks to pack.</p></div></div>
+      <form id="snack-form">
+        <label for="snack-available">Foods you have at home <span>(optional)</span></label>
+        <input id="snack-available" placeholder="Example: apples, yogurt, crackers, peanut butter">
+        <label for="snack-preferences" class="snack-preferences-label">Preferences <span>(optional)</span></label>
+        <input id="snack-preferences" placeholder="Example: vegetarian, no nuts">
+        <button id="snack-button" type="submit">Suggest healthy snacks <span>→</span></button>
+      </form>
+      <div id="snack-answer" class="answer"><p class="muted">Your snack ideas will appear here.</p></div>
+    </section>
     <section class="grid">
       <section class="card"><div class="section-heading"><span class="step">02</span><div><h2>Why foods give energy</h2><p>Tap a sample food to add it to your plate.</p></div></div><div id="food-choices" class="food-choices"></div></section>
       <section class="card"><div class="section-heading"><span class="step">03</span><div><h2>Build your plate</h2><p>Your plate is saved in this browser.</p></div></div><ul id="plate-list" class="plate-list"></ul><div id="plate-status" class="plate-status"></div><p id="plate-message" class="plate-message"></p></section>

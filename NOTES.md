@@ -10,7 +10,7 @@ Then open http://localhost:3000 in a browser.
 
 ## How to put it online with Vercel
 
-- Vercel serves the page from `public/` and runs `api/check.js` as the server-side `/api/check` function.
+- Vercel serves the page from `public/` and runs `api/check.js` as `/api/check` and `api/snacks.js` as `/api/snacks` server-side functions.
 - In Vercel Project Settings → Environment Variables, add `KEYGEN_URL` and `KEYGEN_TOKEN` for the environments you use.
 - No other Vercel setting is needed for this project. Keep `.env` local and never upload it.
 - Browser saving still uses localStorage, so each browser keeps its own data.
@@ -23,6 +23,7 @@ Then open http://localhost:3000 in a browser.
 - The server gets the AI key through getKey() in getKey.js, which asks MindDo for a temporary key and caches it until expiresAt.
 - MindDo settings are placed in .env as KEYGEN_URL and KEYGEN_TOKEN; .env is ignored by Git.
 - Added the AI meal-pick request with a Thinking state and a safe fallback message.
+- Added a safe AI snack-ideas request for simple snacks to pack from home, with reasons and packing tips.
 - Added energy explanations and a plate food-group checker.
 - Added browser-only saving with sample lunch items.
 - Saves on this computer only for now.
@@ -41,11 +42,11 @@ Then open http://localhost:3000 in a browser.
 - Energy reasons: works. Each sample food clearly says “Why it helps” before it is added, and each selected food keeps that reason on the plate, including older saved foods.
 - Plate builder: works. Tap sample foods, see the food groups, reload the page, and confirm the plate remains.
 - Safe answers: works as a safety rule in the server prompt and friendly fallback; still needs more student testing before competition submission.
+- Snack ideas: implemented as a simple form that asks for available foods and preferences, then shows four AI suggestions. The local route was reached successfully, but the AI request returned a temporary key/network error during testing.
 
 ## Maybe Later
 
 - The user can log what they ate today and get a simple balance check.
-- The user can ask the AI for healthy snack ideas to bring from home.
 - The user can list foods they are allergic to so the AI avoids them.
 - The user can see a reminder to check diet changes with a doctor.
 - The user can plan a week of lunches with the AI.
