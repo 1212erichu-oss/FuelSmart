@@ -10,7 +10,7 @@ Then open http://localhost:3000 in a browser.
 
 ## How to put it online with Vercel
 
-- Vercel serves the page from `public/` and runs `api/check.js` as `/api/check`, `api/snacks.js` as `/api/snacks`, and `api/swaps.js` as `/api/swaps` server-side functions.
+- Vercel serves the page from `public/` and runs `api/check.js` as `/api/check`, `api/snacks.js` as `/api/snacks`, `api/swaps.js` as `/api/swaps`, and `api/reports.js` as `/api/reports` server-side functions.
 - In Vercel Project Settings → Environment Variables, add `KEYGEN_URL` and `KEYGEN_TOKEN` for the environments you use.
 - No other Vercel setting is needed for this project. Keep `.env` local and never upload it.
 - Browser saving still uses localStorage, so each browser keeps its own data.
@@ -25,6 +25,7 @@ Then open http://localhost:3000 in a browser.
 - Added the AI meal-pick request with a Thinking state and a safe fallback message.
 - Added a safe AI snack-ideas request for simple snacks to pack from home, with reasons and packing tips.
 - Added a safe AI food-swap request that suggests one balanced alternative without shaming foods or promising weight loss.
+- Added a report form for advice that seems wrong. It sends only a feature type, short report, and short advice excerpt to server logs; it asks users not to include personal or medical details.
 - Added energy explanations and a plate food-group checker.
 - Added browser-only saving with sample lunch items.
 - Saves on this computer only for now.
@@ -45,6 +46,7 @@ Then open http://localhost:3000 in a browser.
 - Safe answers: works as a safety rule in the server prompt and friendly fallback; still needs more student testing before competition submission.
 - Snack ideas: implemented as a simple form that asks for available foods and preferences, then shows four AI suggestions. The local route was reached successfully, but the AI request returned a temporary key/network error during testing.
 - Food swaps: implemented as a simple form that asks for one food and optional alternatives, then shows one AI suggestion with a reason and practical tip. The local route and empty-input safety check passed; the live AI response still depends on the MindDo key/network settings.
+- Reports: implemented as a short form connected to the latest AI answer, with input limits, no account fields, and a success message after the report is accepted.
 
 ## Maybe Later
 

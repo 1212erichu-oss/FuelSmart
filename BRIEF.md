@@ -24,6 +24,7 @@
 4. The AI gives correct, safe answers to real questions.
 5. The user can ask the AI for healthy snack ideas to bring from home.
 6. The user can swap a food for a balanced alternative the AI suggests.
+7. The user can report AI food advice that seems wrong.
 
 ## Maybe later (not yet)
 - The user can log what they ate today and get a simple balance check.
@@ -31,7 +32,6 @@
 - The user can see a reminder to check diet changes with a doctor.
 - The user can plan a week of lunches with the AI.
 - The user can track how many glasses of water they drink.
-- The user can report AI food advice that seems wrong.
 
 ## My AI’s instructions
 - When it answers: The user types an item and presses Check.

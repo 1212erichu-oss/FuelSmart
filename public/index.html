@@ -47,6 +47,18 @@
       </form>
       <div id="swap-answer" class="answer"><p class="muted">Your suggested swap will appear here.</p></div>
     </section>
+    <section class="card report-card">
+      <div class="section-heading"><span class="step">06</span><div><h2>Report advice that seems wrong</h2><p>Help us find unsafe or confusing answers.</p></div></div>
+      <p class="report-warning">Do not include your name, email, address, or private medical details.</p>
+      <form id="report-form">
+        <label for="report-kind">Which feature was it?</label>
+        <select id="report-kind"><option value="lunch">Lunch pick</option><option value="snack">Snack ideas</option><option value="swap">Food swap</option><option value="other">Other</option></select>
+        <label for="report-details" class="report-label">What seemed wrong?</label>
+        <textarea id="report-details" required maxlength="500" rows="3" placeholder="Example: This suggestion did not match the foods I entered."></textarea>
+        <button id="report-button" type="submit">Send report</button>
+      </form>
+      <p id="report-result" class="report-result" role="status"></p>
+    </section>
     <section class="grid">
       <section class="card"><div class="section-heading"><span class="step">02</span><div><h2>Why foods give energy</h2><p>Tap a sample food to add it to your plate.</p></div></div><div id="food-choices" class="food-choices"></div></section>
       <section class="card"><div class="section-heading"><span class="step">03</span><div><h2>Build your plate</h2><p>Your plate is saved in this browser.</p></div></div><ul id="plate-list" class="plate-list"></ul><div id="plate-status" class="plate-status"></div><p id="plate-message" class="plate-message"></p></section>

@@ -72,6 +72,25 @@ const server = http.createServer((request, response) => {
     });
     return;
   }
+  if (request.method === 'POST' && request.url === '/api/reports') {
+    let body = '';
+    request.on('data', (chunk) => { body += chunk; if (body.length > 12000) request.destroy(); });
+    request.on('end', () => {
+      try {
+        const input = JSON.parse(body);
+        const allowedKinds = new Set(['lunch', 'snack', 'swap', 'other']);
+        const kind = allowedKinds.has(input.kind) ? input.kind : 'other';
+        const details = String(input.details || '').trim().slice(0, 500);
+        if (!details) return sendJson(response, 400, { error: { message: 'Tell us what seemed wrong with the advice.', fix: 'Write a short description before sending.' } });
+        const advice = String(input.advice || '').trim().slice(0, 500);
+        console.info('FuelSmart report:', JSON.stringify({ kind, details, advice }));
+        sendJson(response, 201, { ok: true, message: 'Thanks. Your report was sent for review.' });
+      } catch {
+        sendJson(response, 400, { error: { message: 'The report could not be sent.', fix: 'Try again with a short description.' } });
+      }
+    });
+    return;
+  }
   serveFile(request, response);
 });
 
